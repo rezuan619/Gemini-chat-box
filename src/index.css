@@ -2,66 +2,42 @@
 @tailwind components;
 @tailwind utilities;
 
+@property --gradient-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 84.2% 60.2%;
+    --background: 240 33% 4%;
+    --foreground: 240 20% 96%;
+    --card: 240 33% 4%;
+    --card-foreground: 240 20% 96%;
+    --popover: 240 33% 4%;
+    --popover-foreground: 240 20% 96%;
+    --primary: 30 100% 50%;
+    --primary-foreground: 240 33% 4%;
+    --secondary: 240 10% 8%;
+    --secondary-foreground: 240 20% 96%;
+    --muted: 240 10% 8%;
+    --muted-foreground: 240 5% 55%;
+    --accent: 30 100% 50%;
+    --accent-foreground: 240 33% 4%;
+    --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 240 5.9% 10%;
+    --border: 240 10% 12%;
+    --input: 240 10% 12%;
+    --ring: 30 100% 50%;
     --radius: 0.625rem;
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 240 25% 5%;
+    --sidebar-foreground: 240 20% 96%;
+    --sidebar-primary: 30 100% 50%;
+    --sidebar-primary-foreground: 240 33% 4%;
+    --sidebar-accent: 240 10% 8%;
+    --sidebar-accent-foreground: 240 20% 96%;
+    --sidebar-border: 240 10% 12%;
+    --sidebar-ring: 30 100% 50%;
   }
 }
 
@@ -69,7 +45,112 @@
   * {
     @apply border-border;
   }
-  body {
-    @apply bg-background text-foreground;
+  html {
+    height: 100%;
+    overflow: hidden;
   }
+  body {
+    @apply bg-obsidian text-text-primary;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden;
+    height: 100vh;
+    height: 100dvh;
+    width: 100vw;
+    width: 100dvw;
+    position: fixed;
+    inset: 0;
+  }
+  #root {
+    height: 100vh;
+    height: 100dvh;
+    width: 100vw;
+    width: 100dvw;
+    overflow: hidden;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-surface backdrop-blur-[24px] brightness-110 border border-border-subtle;
+  }
+  .glass-hover {
+    @apply bg-surface-hover border-border-light;
+  }
+  .bot-bubble {
+    border-radius: 18px 18px 18px 4px;
+    @apply bg-bot-message;
+  }
+  .user-bubble {
+    border-radius: 18px 18px 4px 18px;
+    @apply bg-user-message;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgba(255, 123, 0, 0.3);
+    border-radius: 4px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 123, 0, 0.5);
+  }
+}
+
+/* Code block styling */
+.hljs {
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+/* Custom highlight.js theme with orange accents */
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-addition {
+  color: #FF9D4D;
+}
+.hljs-string,
+.hljs-meta .hljs-string,
+.hljs-attribute,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-link {
+  color: #a5d6a7;
+}
+.hljs-title,
+.hljs-section,
+.hljs-name {
+  color: #90caf9;
+}
+.hljs-variable,
+.hljs-template-variable,
+.hljs-regexp,
+.hljs-attr {
+  color: #ef9a9a;
+}
+.hljs-number,
+.hljs-literal,
+.hljs-built_in,
+.hljs-type {
+  color: #ce93d8;
+}
+.hljs-comment,
+.hljs-quote,
+.hljs-deletion {
+  color: rgba(255, 255, 255, 0.35);
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal,
+.hljs-title,
+.hljs-section,
+.hljs-doctag,
+.hljs-type,
+.hljs-name,
+.hljs-strong {
+  font-weight: 500;
 }
